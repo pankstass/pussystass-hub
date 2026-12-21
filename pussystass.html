@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pussystass · Хаб проектов и зеркал</title>
+  <meta name="description" content="Единый хаб ссылок на справочники и конструкторы по nftables и iptables (Yandex Cloud и GitHub Pages).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #fafafa;
+      --bg-tertiary: #f4f4f5;
+      --text-primary: #111113;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --border-color: #e4e4e7;
+      --border-subtle: #f0f0f2;
+      --accent: #18181b;
+      --accent-hover: #27272a;
+      --accent-soft: rgba(24, 24, 27, 0.06);
+      --brand-blue: #2563eb;
+      --brand-blue-soft: rgba(37, 99, 235, 0.08);
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.09);
+      --yandex: #d97706;
+      --yandex-soft: rgba(217, 119, 6, 0.1);
+      --github: #4f46e5;
+      --github-soft: rgba(79, 70, 229, 0.1);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.08);
+      --header-height: 54px;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #09090b;
+      --bg-secondary: #101013;
+      --bg-tertiary: #18181c;
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --border-color: #232329;
+      --border-subtle: #18181d;
+      --accent: #f4f4f5;
+      --accent-hover: #e4e4e7;
+      --accent-soft: rgba(244, 244, 245, 0.08);
+      --brand-blue: #60a5fa;
+      --brand-blue-soft: rgba(96, 165, 250, 0.12);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.12);
+      --yandex: #fbbf24;
+      --yandex-soft: rgba(251, 191, 36, 0.12);
+      --github: #818cf8;
+      --github-soft: rgba(129, 140, 248, 0.14);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 24px);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background-color: var(--bg-tertiary);
+      padding: 0.15em 0.42em;
+      border-radius: 5px;
+      color: var(--text-primary);
+    }
+
+    /* Topbar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14.5px;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: var(--bg-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-top-link {
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 5px 8px;
+      border-radius: 6px;
+      transition: color 0.15s, background-color 0.15s;
+    }
+
+    .nav-top-link:hover {
+      color: var(--text-primary);
+      background: var(--bg-tertiary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-tertiary);
+      border-color: var(--text-muted);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12.5px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--bg-primary);
+    }
+
+    .btn-icon {
+      padding: 5px 8px;
+      color: var(--text-secondary);
+    }
+
+    .btn-icon:hover {
+      color: var(--text-primary);
+    }
+
+    .btn-copied {
+      background: var(--success-soft) !important;
+      border-color: var(--success) !important;
+      color: var(--success) !important;
+    }
+
+    /* Main Container */
+    .main {
+      flex: 1;
+      padding-top: var(--header-height);
+      width: 100%;
+    }
+
+    .content {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 500;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 3px var(--success-soft);
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--text-secondary);
+      max-width: 640px;
+      font-size: 14.5px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .meta-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      margin-top: 2px;
+      color: var(--text-primary);
+    }
+
+    /* Controls Toolbar */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: var(--bg-primary);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7.5px 30px 7.5px 32px;
+      font-size: 13px;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+    }
+
+    .search-input:focus {
+      background: var(--bg-primary);
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px var(--brand-blue-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      padding: 3px 5px;
+      font-size: 12px;
+      border-radius: 4px;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      color: var(--text-primary);
+      background: var(--bg-tertiary);
+    }
+
+    /* Section Titles */
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .step-badge-green {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: transparent;
+    }
+
+    /* Project Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    }
+
+    .project-card:hover {
+      border-color: var(--text-muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+
+    .card-slug {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    .mirror-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .mirror-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s;
+    }
+
+    .mirror-row:hover {
+      border-color: var(--brand-blue);
+    }
+
+    .mirror-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .mirror-provider {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .provider-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-yandex {
+      background: var(--yandex);
+    }
+
+    .dot-github {
+      background: var(--github);
+    }
+
+    .mirror-url {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mirror-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .card-footer-cta {
+      display: flex;
+      gap: 8px;
+    }
+
+    .card-footer-cta .btn-primary {
+      flex: 1;
+    }
+
+    /* Full Directory Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      background: var(--bg-primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--bg-secondary);
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--bg-secondary);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .pill-yandex {
+      background: var(--yandex-soft);
+      color: var(--yandex);
+    }
+
+    .pill-github {
+      background: var(--github-soft);
+      color: var(--github);
+    }
+
+    .url-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--brand-blue);
+      word-break: break-all;
+    }
+
+    .url-link:hover {
+      text-decoration: underline;
+    }
+
+    .table-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-secondary);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius);
+      color: var(--text-secondary);
+    }
+
+    .empty-state p {
+      margin: 0 0 12px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--accent);
+      color: var(--bg-primary);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 0 14px;
+      }
+      .hide-sm {
+        display: none;
+      }
+      .content {
+        padding: 24px 14px 48px;
+      }
+      .hero {
+        padding: 20px;
+      }
+      .hero h1 {
+        font-size: 22px;
+      }
+      .search-box {
+        max-width: none;
+        width: 100%;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </span>
+        <span>pussystass</span>
+        <span class="brand-badge">ПМ.04 · Hub</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a href="#projects" class="nav-top-link hide-sm">Проекты</a>
+      <a href="#directory" class="nav-top-link hide-sm">Все зеркала</a>
+      <button id="theme-toggle" class="btn btn-sm" type="button" aria-label="Переключить тему">Тёмная</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="content">
+
+      <section class="hero">
+        <div class="hero-top">
+          <div>
+            <span class="hero-eyebrow"><span class="hero-dot"></span> Yandex Cloud · GitHub Pages</span>
+            <h1>Хаб справочников и зеркал</h1>
+            <p>
+              Быстрый доступ ко всем сайтам по межсетевым экранам <code>nftables</code> и <code>iptables</code> (ALT Linux, ПМ.04).
+              Выберите удобную площадку или откройте нужное зеркало в один клик.
+            </p>
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-card">
+            <div class="meta-label">Проектов</div>
+            <div class="meta-value" id="stat-projects">3</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">Всего ссылок</div>
+            <div class="meta-value" id="stat-links">6</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">Площадки</div>
+            <div class="meta-value">Yandex · GitHub</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">Активный фильтр</div>
+            <div class="meta-value" id="stat-mirror">Все зеркала</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="controls-bar">
+        <div class="segmented" role="group" aria-label="Фильтр зеркал">
+          <button class="seg-btn active" type="button" data-mirror="all">Все зеркала</button>
+          <button class="seg-btn" type="button" data-mirror="yandex">Yandex Cloud</button>
+          <button class="seg-btn" type="button" data-mirror="github">GitHub Pages</button>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input id="hub-search" class="search-input" type="search" placeholder="Поиск по проектам или URL..." aria-label="Поиск по проектам и ссылкам">
+          <button id="search-clear" class="search-clear" type="button" aria-label="Очистить поиск">✕</button>
+        </div>
+      </div>
+
+      <section id="projects" class="section">
+        <div class="section-head">
+          <h2><span class="step-badge step-badge-green">LIVE</span> Проекты</h2>
+          <span id="projects-count" style="font-size:12.5px; color:var(--text-muted);">Показано: 3 из 3</span>
+        </div>
+        <div id="cards-grid" class="cards-grid"></div>
+      </section>
+
+      <section id="directory" class="section">
+        <div class="section-head">
+          <h2><span class="step-badge">Зеркала</span> Полный список ссылок</h2>
+          <button id="copy-all-btn" class="btn btn-sm" type="button">Скопировать список</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Проект</th>
+                <th>Площадка</th>
+                <th>Адрес</th>
+                <th style="text-align:right;">Действия</th>
+              </tr>
+            </thead>
+            <tbody id="directory-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>pussystass · ПМ.04 Hub</span>
+        <span>Yandex Object Storage · GitHub Pages</span>
+      </footer>
+
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PROJECTS = [
+        {
+          id: 'nft',
+          slug: 'pussystass-nft',
+          title: 'nftables · BR-FW',
+          badge: 'Полная',
+          description: 'Справочник по настройке межсетевого экрана nftables, маршрутизации OSPF, диагностике и встроенный PDF-отчёт (Pr1_A).',
+          tags: ['nftables', 'BR-FW', 'ПМ.04', 'PDF'],
+          icon: 'shield',
+          mirrors: {
+            yandex: 'https://pussystass-nft.website.yandexcloud.net',
+            github: 'https://pankstass.github.io/pussystass-nft/'
+          }
+        },
+        {
+          id: 'nft-light',
+          slug: 'pussystass-nft-light',
+          title: 'nftables · Light',
+          badge: 'Лёгкая',
+          description: 'Облегчённая версия документации по nftables для быстрого открытия, копирования команд и работы на стенде.',
+          tags: ['nftables', 'Light', 'ПМ.04'],
+          icon: 'zap',
+          mirrors: {
+            yandex: 'https://pussystass-nft-light.website.yandexcloud.net',
+            github: 'https://pankstass.github.io/pussystass-nft-light/'
+          }
+        },
+        {
+          id: 'ipt',
+          slug: 'pussystass-ipt',
+          title: 'iptables · ALT Linux',
+          badge: 'Конструктор',
+          description: 'Интерактивный конструктор правил iptables (default DROP, conntrack), таблица правил, тест, чек-лист и PDF-отчёт.',
+          tags: ['iptables', 'ALT Linux', 'Конструктор', 'PDF'],
+          icon: 'sliders',
+          mirrors: {
+            yandex: 'https://pussystass-ipt.website.yandexcloud.net/',
+            github: 'https://pankstass.github.io/pussystass-ipt/'
+          }
+        }
+      ];
+
+      const MIRROR_LABELS = {
+        all: 'Все зеркала',
+        yandex: 'Yandex Cloud',
+        github: 'GitHub Pages'
+      };
+
+      function lsGet(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val === null ? fallback : val;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function lsSet(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (e) {
+          // ignore storage restrictions
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getIconSvg(name) {
+        if (name === 'zap') {
+          return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>';
+        }
+        if (name === 'sliders') {
+          return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>';
+        }
+        return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>';
+      }
+
+      // Toast
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+      }
+
+      // Clipboard helper
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (e) {
+            // fallback
+          }
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // Theme Toggle
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const savedTheme = lsGet('pussystass-hub-theme', '');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        lsSet('pussystass-hub-theme', theme);
+        if (themeBtn) {
+          themeBtn.textContent = theme === 'dark' ? 'Светлая' : 'Тёмная';
+        }
+      }
+
+      applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const cur = root.getAttribute('data-theme');
+          applyTheme(cur === 'dark' ? 'light' : 'dark');
+        });
+      }
+
+      // State
+      const savedMirror = lsGet('pussystass-hub-mirror', 'all');
+      const state = {
+        mirror: MIRROR_LABELS[savedMirror] ? savedMirror : 'all',
+        query: ''
+      };
+
+      const cardsGrid = document.getElementById('cards-grid');
+      const directoryTbody = document.getElementById('directory-tbody');
+      const projectsCount = document.getElementById('projects-count');
+      const statMirror = document.getElementById('stat-mirror');
+      const statLinks = document.getElementById('stat-links');
+      const searchInput = document.getElementById('hub-search');
+      const searchClear = document.getElementById('search-clear');
+      const copyAllBtn = document.getElementById('copy-all-btn');
+      const mirrorBtns = Array.from(document.querySelectorAll('.seg-btn[data-mirror]'));
+
+      function getFilteredProjects() {
+        const q = state.query.trim().toLowerCase();
+        if (!q) return PROJECTS;
+        return PROJECTS.filter((p) => {
+          const hay = [
+            p.title,
+            p.slug,
+            p.badge,
+            p.description,
+            p.tags.join(' '),
+            p.mirrors.yandex,
+            p.mirrors.github
+          ].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function getVisibleMirrorKeys() {
+        if (state.mirror === 'yandex') return ['yandex'];
+        if (state.mirror === 'github') return ['github'];
+        return ['yandex', 'github'];
+      }
+
+      function renderMirrorRow(providerKey, url) {
+        const label = providerKey === 'yandex' ? 'Yandex Cloud' : 'GitHub Pages';
+        const dotClass = providerKey === 'yandex' ? 'dot-yandex' : 'dot-github';
+        const shortHost = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+        return `
+          <div class="mirror-row">
+            <div class="mirror-info">
+              <span class="mirror-provider">
+                <span class="provider-dot ${dotClass}"></span>
+                ${label}
+              </span>
+              <span class="mirror-url" title="${escapeHtml(url)}">${escapeHtml(shortHost)}</span>
+            </div>
+            <div class="mirror-actions">
+              <button type="button" class="btn btn-sm btn-icon copy-url-btn" data-url="${escapeHtml(url)}" title="Скопировать ссылку" aria-label="Скопировать ссылку ${label}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+              <a class="btn btn-sm btn-primary" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Открыть ↗</a>
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const filtered = getFilteredProjects();
+        const mirrorKeys = getVisibleMirrorKeys();
+
+        mirrorBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-mirror') === state.mirror);
+        });
+        if (statMirror) statMirror.textContent = MIRROR_LABELS[state.mirror];
+        if (searchClear) searchClear.classList.toggle('visible', state.query.trim().length > 0);
+        if (projectsCount) projectsCount.textContent = `Показано: ${filtered.length} из ${PROJECTS.length}`;
+        if (statLinks) statLinks.textContent = String(filtered.length * mirrorKeys.length);
+
+        if (filtered.length === 0) {
+          cardsGrid.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <p>По запросу «${escapeHtml(state.query)}» ничего не найдено.</p>
+              <button type="button" class="btn btn-sm" id="empty-reset-btn">Сбросить фильтр</button>
+            </div>
+          `;
+          directoryTbody.innerHTML = `
+            <tr>
+              <td colspan="4" style="text-align:center; color:var(--text-muted); padding:24px;">Нет совпадающих ссылок</td>
+            </tr>
+          `;
+          const resetBtn = document.getElementById('empty-reset-btn');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              state.query = '';
+              state.mirror = 'all';
+              lsSet('pussystass-hub-mirror', 'all');
+              if (searchInput) searchInput.value = '';
+              render();
+            });
+          }
+          return;
+        }
+
+        cardsGrid.innerHTML = filtered.map((p) => {
+          const mirrorsHtml = mirrorKeys.map((k) => renderMirrorRow(k, p.mirrors[k])).join('');
+          const tagsHtml = p.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+          return `
+            <article class="project-card">
+              <div class="card-top">
+                <div class="card-title-wrap">
+                  <span class="card-icon" aria-hidden="true">${getIconSvg(p.icon)}</span>
+                  <div>
+                    <h3 class="card-title">${escapeHtml(p.title)}</h3>
+                    <span class="card-slug">${escapeHtml(p.slug)}</span>
+                  </div>
+                </div>
+                <span class="step-badge">${escapeHtml(p.badge)}</span>
+              </div>
+              <p class="card-desc">${escapeHtml(p.description)}</p>
+              <div class="tag-row">${tagsHtml}</div>
+              <div class="mirror-list">${mirrorsHtml}</div>
+            </article>
+          `;
+        }).join('');
+
+        const rows = [];
+        filtered.forEach((p) => {
+          mirrorKeys.forEach((k) => {
+            const url = p.mirrors[k];
+            const isYandex = k === 'yandex';
+            rows.push(`
+              <tr>
+                <td><strong>${escapeHtml(p.title)}</strong></td>
+                <td><span class="pill ${isYandex ? 'pill-yandex' : 'pill-github'}">${isYandex ? 'Yandex Cloud' : 'GitHub Pages'}</span></td>
+                <td><a class="url-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(url)}</a></td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-sm copy-url-btn" data-url="${escapeHtml(url)}">Копировать</button>
+                    <a class="btn btn-sm btn-primary" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Открыть ↗</a>
+                  </div>
+                </td>
+              </tr>
+            `);
+          });
+        });
+        directoryTbody.innerHTML = rows.join('');
+      }
+
+      // Event delegation for copy buttons
+      document.addEventListener('click', async (e) => {
+        const btn = e.target.closest('.copy-url-btn');
+        if (!btn) return;
+        const url = btn.getAttribute('data-url');
+        if (!url) return;
+        const ok = await copyText(url);
+        if (ok) {
+          btn.classList.add('btn-copied');
+          showToast('Ссылка скопирована');
+          setTimeout(() => btn.classList.remove('btn-copied'), 1400);
+        }
+      });
+
+      mirrorBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.mirror = btn.getAttribute('data-mirror');
+          lsSet('pussystass-hub-mirror', state.mirror);
+          render();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          state.query = e.target.value;
+          render();
+        });
+      }
+
+      if (searchClear) {
+        searchClear.addEventListener('click', () => {
+          state.query = '';
+          if (searchInput) {
+            searchInput.value = '';
+            searchInput.focus();
+          }
+          render();
+        });
+      }
+
+      if (copyAllBtn) {
+        copyAllBtn.addEventListener('click', async () => {
+          const filtered = getFilteredProjects();
+          const mirrorKeys = getVisibleMirrorKeys();
+          if (!filtered.length) return;
+          const lines = [];
+          mirrorKeys.forEach((k) => {
+            lines.push(k === 'yandex' ? 'Yandex Cloud:' : 'GitHub Pages:');
+            filtered.forEach((p) => lines.push(`${p.title} — ${p.mirrors[k]}`));
+            lines.push('');
+          });
+          const ok = await copyText(lines.join('\n').trim());
+          if (ok) {
+            copyAllBtn.classList.add('btn-copied');
+            const orig = copyAllBtn.textContent;
+            copyAllBtn.textContent = '✓ Скопировано';
+            showToast('Список ссылок скопирован');
+            setTimeout(() => {
+              copyAllBtn.classList.remove('btn-copied');
+              copyAllBtn.textContent = orig;
+            }, 1600);
+          }
+        });
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
